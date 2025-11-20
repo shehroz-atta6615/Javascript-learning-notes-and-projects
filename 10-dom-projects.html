@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM Projects</title>
+    <style>
+        body{
+            font-family: Arial;
+            
+        }
+        .subscribe-button{
+            border: none;
+            background-color: black;
+            color: white;
+            padding: 10px 15px 10px 15px;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-bottom: 30px;
+        }
+        .is-subscribed{
+            background-color: rgb(240, 240, 240);;
+            color: black;
+        }
+
+        .cost-input{
+            font-size: 15px;
+            padding: 10px 10px 10px 10px;
+        }
+        .calculate-button{
+            background-color: green;
+            color: white;
+            font-size: 15px;
+            padding: 12px 15px;
+            border: none;
+            cursor: pointer;
+        }
+
+    </style>
+</head>
+<body>
+    <p>YouTube Subscribe Button</p>
+    <button class="js-subscribe-button subscribe-button" onclick="
+        subscribe();
+    ">Subscribe</button>
+    
+    <p>Amazon Shipping Calculator</p>
+    <input placeholder="Cost of order" class="js-cost-input cost-input" onkeydown="
+        handleCostKeyDown(event);
+    ">
+    <button onclick="CalculateTotal();" class="calculate-button">Calculate</button>
+
+    <p class="js-total-cost"></p>
+    
+
+    <script>
+
+        function handleCostKeyDown(event){
+            // console.log(event.key);
+        if(event.key === 'Enter'){
+            CalculateTotal();
+        }
+    }
+
+        function CalculateTotal(){
+          let cost = Number(document.querySelector('.js-cost-input').value);
+          if(cost < 40){
+            cost += 10;
+          } 
+
+          document.querySelector('.js-total-cost').innerHTML = `$${cost}`;
+        }
+
+        function subscribe(){
+        const buttonElement = document.querySelector('.js-subscribe-button');
+            if(buttonElement.innerHTML === 'Subscribe'){
+                buttonElement.innerHTML = 'Subscribed';
+                buttonElement.classList.add('is-subscribed');
+            } else {
+                buttonElement.innerHTML = 'Subscribe';
+                buttonElement.classList.remove('is-subscribed');
+            }
+        }
+
+
+    </script>
+</body>
+</html>
